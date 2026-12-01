@@ -1,26 +1,26 @@
-import math
-
 class Solution:
-    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+    def nthUglyNumber(self, n, a, b, c):
+        def gcd(x, y):
+            while y:
+                x, y = y, x % y
+            return x
+
         def lcm(x, y):
-            return x * y // math.gcd(x, y)
+            return x * y // gcd(x, y)
 
         ab = lcm(a, b)
-        bc = lcm(b, c)
         ac = lcm(a, c)
+        bc = lcm(b, c)
         abc = lcm(ab, c)
 
-        def count(x):
-            return (x // a + x // b + x // c
-                    - x // ab - x // bc - x // ac
-                    + x // abc)
-
-        left, right = 1, 2 * 10**9
+        left, right = 1, 2000000000
 
         while left < right:
             mid = (left + right) // 2
 
-            if count(mid) >= n:
+            count = mid//a + mid//b + mid//c - mid//ab - mid//ac - mid//bc + mid//abc
+
+            if count >= n:
                 right = mid
             else:
                 left = mid + 1
